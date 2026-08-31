@@ -1,4 +1,6 @@
-# go-serverless - Run Docker containers as serverless funcitons
+
+
+# go-serverless - Run Docker containers as serverless functions
 
 **This application is in active development**
 
