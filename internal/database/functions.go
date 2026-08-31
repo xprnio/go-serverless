@@ -130,3 +130,24 @@ func (env FunctionEnvironment) String() string {
 
 	return result
 }
+
+func (d *Database) DeleteFunction(id uuid.UUID) error {
+	result, err := d.connection.Exec(
+		"delete from functions where id = ?",
+		id.String(),
+	)
+	if err != nil {
+		return err
+	}
+
+	affected, err := result.RowsAffected()
+	if err != nil {
+		return err
+	}
+
+	if affected == 0 {
+		return fmt.Errorf("function not found")
+	}
+
+	return nil
+}
