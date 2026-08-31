@@ -52,6 +52,7 @@ func New(opts Options) (*Server, error) {
 	app.GET("/v1/functions", s.handleFunctionsGetAll)
 	app.POST("/v1/functions", s.handleFunctionsCreate)
 	app.POST("/v1/functions/:id/pull", s.handleFunctionsPull)
+	app.DELETE("/v1/functions/:id", s.handleFunctionsDelete)
 
 	app.GET("/v1/routes", s.handleRoutesGetAll)
 	app.GET("/v1/routes/:id", s.handleRoutesGet)

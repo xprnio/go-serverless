@@ -97,6 +97,29 @@ func (server *Server) handleFunctionsCreate(c echo.Context) error {
 	)
 }
 
+func (server *Server) handleFunctionsDelete(c echo.Context) error {
+	id, err := uuid.Parse(c.Param("id"))
+	if err != nil {
+		return c.JSON(
+			http.StatusBadRequest,
+			responses.NewErrorResponse(err.Error()),
+		)
+	}
+
+	err = server.Database.DeleteFunction(id)
+	if err != nil {
+		return c.JSON(
+			http.StatusNotFound,
+			responses.NewErrorResponse(err.Error()),
+		)
+	}
+
+	return c.JSON(
+		http.StatusOK,
+		responses.MessageResponse("success"),
+	)
+}
+
 func (server *Server) handleFunctionsPull(c echo.Context) error {
 	id, err := uuid.Parse(c.Param("id"))
 	if err != nil {
